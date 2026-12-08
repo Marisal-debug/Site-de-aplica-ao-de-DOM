@@ -1,43 +1,16 @@
 let idade = 0;
-const tecnologias = ["Inteligência Artificial", "Robôtica", "C#", "Unity"]
+const tecnologias = ["Inteligï¿½ncia Artificial", "Robï¿½tica", "C#", "Unity"]
 
 
 //Exercicio 1
-
-const botao1 = document.querySelector(".botao1");
-
-botao1.addEventListener("click", (event) => {
-    event.preventDefault();
-
-    idade = Number(document.querySelector(".input1").value);
-
-    const p = document.querySelector(".texto1");
-
-    p.textContent = idade >= 18
-        ? "Maior de idade"
-        : "Menor de idade";
-});
+console.log(idade >= 18 ?"Maior de idade" : "Menor de idade")
+idade = 19;
+console.log(idade >= 18 ?"Maior de idade" : "Menor de idade")
 
 //Exercicio 2
-function UmAteDez() {
-    for (let i = 1; i <= 10; i++) {
-        console.log(i);
-    }
+for (let i = 1; i <= 10; i++) {
+    console.log(i);
 }
-
-const botao2 = document.querySelector(".botao2");
-
-botao2.addEventListener("click", (event) => {
-    event.preventDefault();
-    const p = document.querySelector(".texto2");
-    UmAteDez();
-    p.textContent = "";
-    for (let i = 1; i <= 10; i++){
-
-        p.textContent += i + " ";
-
-    }
-});
 
 //Exercicio 3
 
@@ -107,6 +80,11 @@ botao8.addEventListener("click", (event) => {
 
     li.textContent = input.value;
     lu.appendChild(li);
+
+    const sector = document.querySelector(".sectionInfinito8");
+    const altura = parseFloat(window.getComputedStyle(sector).height)
+    sector.style.height = `${altura + 20}px`;
+    
 });
 
 //Exercicio 9
@@ -124,9 +102,19 @@ botao9.addEventListener("click", (event) => {
 
     li.addEventListener("click", () => {
         li.remove();
+    const sector = document.querySelector(".sectionInfinito9");
+
+    const altura = parseFloat(window.getComputedStyle(sector).height)
+    sector.style.height = `${altura - 20}px`;
     });
 
     lu.appendChild(li);
+    
+
+    const sector = document.querySelector(".sectionInfinito9");
+
+    const altura = parseFloat(window.getComputedStyle(sector).height)
+    sector.style.height = `${altura + 20}px`;
 });
 
 //Exercicio 10
@@ -138,5 +126,4 @@ form10.addEventListener("submit", (event) => {
     const input = document.querySelector(".input10");
     const p = document.querySelector(".texto10");
     p.textContent = input.value;
-
 });
